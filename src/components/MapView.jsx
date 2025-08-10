@@ -1,9 +1,9 @@
 import React from "react";
 import { MapContainer, TileLayer, Marker, Popup } from "react-leaflet";
 import "leaflet/dist/leaflet.css";
-
-// Fix icon issues with Leaflet in React
 import L from "leaflet";
+
+// Fix default icon issue in Leaflet + React
 delete L.Icon.Default.prototype._getIconUrl;
 L.Icon.Default.mergeOptions({
   iconRetinaUrl:
@@ -13,20 +13,42 @@ L.Icon.Default.mergeOptions({
 });
 
 export default function MapView({ reports }) {
-  // If no reports, center map to some default location (e.g., India center)
-  const center = reports.length
-    ? [reports[0].lat || 12.9716, reports[0].lng || 77.5946]
-    : [20.5937, 78.9629];
+  // Filter out reports missing valid lat/lng
+  const validReports = reports.filter(report => {
+    const lat = Number(report.lat);
+    const lng = Number(report.lng);
+    return (
+      lat !== undefined &&
+      lng !== undefined &&
+      !isNaN(lat) &&
+      !isNaN(lng) &&
+      lat >= -90 && lat <= 90 &&
+      lng >= -180 && lng <= 180
+    );
+  });
+
+  // Default center — India approx
+  const defaultCenter = [20.5937, 78.9629];
+
+  // Center on first valid report, or default
+  const center = validReports.length
+    ? [Number(validReports[0].lat), Number(validReports[0].lng)]
+    : defaultCenter;
 
   return (
     <div style={{ height: "400px", marginTop: 20 }}>
-      <MapContainer center={center} zoom={6} scrollWheelZoom={true} style={{ height: "100%", width: "100%" }}>
+      <MapContainer
+        center={center}
+        zoom={7}
+        scrollWheelZoom={true}
+        style={{ height: "100%", width: "100%" }}
+      >
         <TileLayer
           attribution='&copy; <a href="https://osm.org/copyright">OpenStreetMap</a>'
           url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
         />
-        {reports.map(({ id, location, description, lat, lng }) => (
-          <Marker key={id} position={[lat, lng]}>
+        {validReports.map(({ id, location, description, lat, lng }) => (
+          <Marker key={id} position={[Number(lat), Number(lng)]}>
             <Popup>
               <strong>{location}</strong>
               <br />

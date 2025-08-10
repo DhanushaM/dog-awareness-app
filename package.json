@@ -2,12 +2,14 @@
   "name": "dog-awareness-app",
   "version": "1.0.0",
   "private": true,
-  "homepage": "https://nDhanushaM.github.io/Dog Awareness App",
+  "homepage": "https://DhanushaM.github.io/dog-awareness-app",
   "dependencies": {
     "@react-google-maps/api": "^2.20.7",
     "firebase": "^10.14.1",
+    "leaflet": "^1.9.4",
     "react": "^18.2.0",
     "react-dom": "^18.2.0",
+    "react-leaflet": "^4.2.1",
     "react-scripts": "5.0.1"
   },
   "scripts": {
