@@ -1,0 +1,13 @@
+{
+  "files": {
+    "main.css": "/dog-awareness-app/static/css/main.2e662a65.css",
+    "main.js": "/dog-awareness-app/static/js/main.104a4518.js",
+    "index.html": "/dog-awareness-app/index.html",
+    "main.2e662a65.css.map": "/dog-awareness-app/static/css/main.2e662a65.css.map",
+    "main.104a4518.js.map": "/dog-awareness-app/static/js/main.104a4518.js.map"
+  },
+  "entrypoints": [
+    "static/css/main.2e662a65.css",
+    "static/js/main.104a4518.js"
+  ]
+}
