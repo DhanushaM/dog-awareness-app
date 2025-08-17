@@ -19,12 +19,4 @@ A web application to promote **dog welfare**, educate the public about responsib
 
 ---
 
-## 📦 Installation
-
-### 1. Clone the repository
-```bash
-git clone https://github.com/your-username/dog-awareness-app.git
-cd dog-awareness-app
-
-Live demo
-check live here : 
+Check live here: https://dhanusham.github.io/dog-awareness-app/
